@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-novel-border;
+  }
+  
+  body {
+    @apply bg-novel-bg text-novel-text antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-novel-bg;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-novel-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-novel-muted;
+  }
+}
+
+@layer components {
+  .prose {
+    @apply max-w-none;
+  }
+  
+  .prose p {
+    @apply my-2;
+  }
+  
+  .prose h1 {
+    @apply text-2xl font-bold my-4;
+  }
+  
+  .prose h2 {
+    @apply text-xl font-bold my-3;
+  }
+  
+  .prose ul {
+    @apply list-disc pl-5 my-2;
+  }
+  
+  .prose ol {
+    @apply list-decimal pl-5 my-2;
+  }
+  
+  .prose blockquote {
+    @apply border-l-4 border-novel-border pl-4 italic my-2;
+  }
+  
+  .prose code {
+    @apply bg-novel-bg px-1 py-0.5 rounded text-sm font-mono;
+  }
+  
+  .prose pre {
+    @apply bg-novel-bg p-3 rounded-lg my-2 overflow-x-auto;
+  }
+  
+  .prose pre code {
+    @apply bg-transparent p-0;
+  }
+}
+
+/* React Flow custom styles */
+.react-flow {
+  --xy-edge-stroke: #9ca3af;
+  --xy-edge-stroke-selected: #3b82f6;
+  --xy-connectionline-stroke: #3b82f6;
+  --xy-handle-background: #fff;
+  --xy-handle-border-color: #9ca3af;
+}
+
+.react-flow__node {
+  @apply shadow-md transition-shadow;
+}
+
+.react-flow__node:hover {
+  @apply shadow-lg;
+}
+
+.react-flow__node.selected {
+  @apply ring-2 ring-primary-500;
+}
+
+.react-flow__edge-path {
+  stroke-width: 2;
+}
+
+.react-flow__handle {
+  @apply w-3 h-3;
+}
+
+/* Placeholder styling for Tiptap */
+.ProseMirror p.is-editor-empty:first-child::before {
+  color: #a8a29e;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Focus styles */
+input:focus,
+textarea:focus,
+select:focus {
+  @apply outline-none ring-2 ring-primary-500 ring-offset-1;
+}
+
+/* Button active state */
+button:active {
+  @apply scale-95;
+}
+
+/* Smooth transitions */
+* {
+  @apply transition-colors duration-150;
+}
